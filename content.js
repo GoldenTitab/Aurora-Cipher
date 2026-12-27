@@ -6,21 +6,21 @@
   let dismissed = new WeakMap();
 
   const STR = {
-    fa: { btn: 'تبدیل متن', fixAll: 'اصلاح همه', smart: 'اصلاح هوشمند', forceFa: 'کل متن ← فارسی', forceEn: 'کل متن ← انگلیسی', close: 'بستن', fixSend: 'اصلاح و ارسال', keep: 'همین بمونه', layoutFa: 'کیبورد اشتباه: فارسی', layoutEn: 'کیبورد اشتباه: انگلیسی', zwnj: 'نیم‌فاصله', ambiguous: 'هر دو معنی می‌ده، انتخاب کن', apply: 'اعمال', title: 'Gibberish Decoder — پیشنهاد تبدیل' },
-    en: { btn: 'Fix text', fixAll: 'Fix all', smart: 'Smart fix', forceFa: 'Whole text → Persian', forceEn: 'Whole text → English', close: 'Close', fixSend: 'Fix and send', keep: 'Keep as is', layoutFa: 'Wrong layout: Persian', layoutEn: 'Wrong layout: English', zwnj: 'Half-space (ZWNJ)', ambiguous: 'Both make sense — pick one', apply: 'Apply', title: 'Gibberish Decoder — layout suggestions' }
+    fa: { btn: 'تبدیل متن', fixAll: 'اصلاح همه', smart: 'اصلاح هوشمند', forceFa: 'کل متن ← فارسی', forceEn: 'کل متن ← انگلیسی', close: 'بستن', fixSend: 'اصلاح و ارسال', keep: 'همین بمونه', layoutFa: 'کیبورد اشتباه: فارسی', layoutEn: 'کیبورد اشتباه: انگلیسی', zwnj: 'نیم‌فاصله', ambiguous: 'هر دو معنی می‌ده، انتخاب کن', apply: 'اعمال', title: 'Cipher — پیشنهاد تبدیل' },
+    en: { btn: 'Fix text', fixAll: 'Fix all', smart: 'Smart fix', forceFa: 'Whole text → Persian', forceEn: 'Whole text → English', close: 'Close', fixSend: 'Fix and send', keep: 'Keep as is', layoutFa: 'Wrong layout: Persian', layoutEn: 'Wrong layout: English', zwnj: 'Half-space (ZWNJ)', ambiguous: 'Both make sense — pick one', apply: 'Apply', title: 'Cipher — layout suggestions' }
   };
   function t(key) { return (STR[settings.uiLang] || STR.fa)[key] || key; }
 
   function injectVazir() {
     try {
-      if (document.getElementById('gd-vazir-style')) return;
+      if (document.getElementById('cipher-vazir-style')) return;
       const weights = [[100, 'Vazir-Thin.ttf'], [300, 'Vazir-Light.ttf'], [400, 'Vazir.ttf'], [500, 'Vazir-Medium.ttf'], [700, 'Vazir-Bold.ttf']];
       let css = '';
       weights.forEach(function (w) {
         css += "@font-face { font-family: 'Vazir'; src: url('" + chrome.runtime.getURL('fonts/' + w[1]) + "') format('truetype'); font-weight: " + w[0] + "; font-display: swap; }\n";
       });
       const style = document.createElement('style');
-      style.id = 'gd-vazir-style';
+      style.id = 'cipher-vazir-style';
       style.textContent = css;
       (document.head || document.documentElement).appendChild(style);
     } catch (e) {}
@@ -123,7 +123,7 @@
     if (!floatBtn) {
       floatBtn = document.createElement('button');
       floatBtn.type = 'button';
-      floatBtn.className = 'gd-float-btn';
+      floatBtn.className = 'cipher-float-btn';
       floatBtn.setAttribute('aria-label', t('btn'));
       floatBtn.setAttribute('aria-haspopup', 'dialog');
       floatBtn.addEventListener('click', function (e) {
@@ -148,52 +148,52 @@
     sendMode = isSend; currentEl = el; currentAnalysis = analysis;
     if (panel) panel.remove();
     panel = document.createElement('div');
-    panel.className = 'gd-panel';
+    panel.className = 'cipher-panel';
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-modal', 'false');
     panel.setAttribute('aria-label', t('title'));
     panel.setAttribute('tabindex', '-1');
     panel.dir = settings.uiLang === 'fa' ? 'rtl' : 'ltr';
-    const title = document.createElement('div'); title.className = 'gd-panel-title'; title.id = 'gd-panel-title'; panel.setAttribute('aria-labelledby', title.id); title.textContent = t('title'); panel.appendChild(title);
-    const list = document.createElement('div'); list.className = 'gd-list';
+    const title = document.createElement('div'); title.className = 'cipher-panel-title'; title.id = 'cipher-panel-title'; panel.setAttribute('aria-labelledby', title.id); title.textContent = t('title'); panel.appendChild(title);
+    const list = document.createElement('div'); list.className = 'cipher-list';
     analysis.issues.forEach(function (issue, idx) {
-      const row = document.createElement('div'); row.className = 'gd-row';
-      const lab = document.createElement('div'); lab.className = 'gd-lab'; lab.textContent = typeLabel(issue); row.appendChild(lab);
-      const txt = document.createElement('div'); txt.className = 'gd-txt';
-      const o = document.createElement('span'); o.className = 'gd-orig'; o.textContent = issue.original;
-      const arr = document.createElement('span'); arr.className = 'gd-arrow'; arr.textContent = ' → ';
-      const c = document.createElement('span'); c.className = 'gd-corr'; c.textContent = issue.corrected;
+      const row = document.createElement('div'); row.className = 'cipher-row';
+      const lab = document.createElement('div'); lab.className = 'cipher-lab'; lab.textContent = typeLabel(issue); row.appendChild(lab);
+      const txt = document.createElement('div'); txt.className = 'cipher-txt';
+      const o = document.createElement('span'); o.className = 'cipher-orig'; o.textContent = issue.original;
+      const arr = document.createElement('span'); arr.className = 'cipher-arrow'; arr.textContent = ' → ';
+      const c = document.createElement('span'); c.className = 'cipher-corr'; c.textContent = issue.corrected;
       txt.appendChild(o); txt.appendChild(arr); txt.appendChild(c); row.appendChild(txt);
-      const btns = document.createElement('div'); btns.className = 'gd-btns';
+      const btns = document.createElement('div'); btns.className = 'cipher-btns';
       if (issue.type === 'ambiguous') {
         issue.alternatives.forEach(function (alt) {
-          const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-mini'; b.textContent = alt; b.setAttribute('aria-label', t('apply') + ': ' + alt);
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'cipher-mini'; b.textContent = alt; b.setAttribute('aria-label', t('apply') + ': ' + alt);
           b.addEventListener('click', function () { applyOne(idx, alt); });
           btns.appendChild(b);
         });
-        const keep = document.createElement('button'); keep.type = 'button'; keep.className = 'gd-mini gd-keep'; keep.textContent = t('keep');
+        const keep = document.createElement('button'); keep.type = 'button'; keep.className = 'cipher-mini cipher-keep'; keep.textContent = t('keep');
         keep.addEventListener('click', function () { dismissed.set(el, getText(el)); row.remove(); });
         btns.appendChild(keep);
       } else if (issue.alternatives && issue.alternatives.length > 1) {
         issue.alternatives.forEach(function (alt) {
-          const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-mini'; b.textContent = alt; b.setAttribute('aria-label', t('apply') + ': ' + alt);
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'cipher-mini'; b.textContent = alt; b.setAttribute('aria-label', t('apply') + ': ' + alt);
           b.addEventListener('click', function () { applyOne(idx, alt); });
           btns.appendChild(b);
         });
       } else {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'gd-mini'; b.textContent = t('apply'); b.setAttribute('aria-label', t('apply') + ': ' + issue.corrected);
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'cipher-mini'; b.textContent = t('apply'); b.setAttribute('aria-label', t('apply') + ': ' + issue.corrected);
         b.addEventListener('click', function () { applyOne(idx, issue.corrected); });
         btns.appendChild(b);
       }
       row.appendChild(btns); list.appendChild(row);
     });
     panel.appendChild(list);
-    const foot = document.createElement('div'); foot.className = 'gd-foot';
-    const fixAll = document.createElement('button'); fixAll.type = 'button'; fixAll.className = 'gd-primary'; fixAll.textContent = t('fixAll');
+    const foot = document.createElement('div'); foot.className = 'cipher-foot';
+    const fixAll = document.createElement('button'); fixAll.type = 'button'; fixAll.className = 'cipher-primary'; fixAll.textContent = t('fixAll');
     function doFix(thenSend, smart) {
       const cur = getText(el);
-      const res = window.GDDecoder.convertAuto(cur, settings);
-      setText(el, smart ? window.GDDecoder.analyze(cur, settings).correctedText : res.text);
+      const res = window.Cipher.convertAuto(cur, settings);
+      setText(el, smart ? window.Cipher.analyze(cur, settings).correctedText : res.text);
       closePanel();
       if (thenSend) {
         sendBypass.set(el, true);
@@ -204,24 +204,24 @@
     foot.appendChild(fixAll);
     function forceAll(toFa) {
       const cur = getText(el);
-      setText(el, toFa ? window.GDDecoder.convertEnToFa(cur, settings) : window.GDDecoder.convertFaToEn(cur, settings));
+      setText(el, toFa ? window.Cipher.convertEnToFa(cur, settings) : window.Cipher.convertFaToEn(cur, settings));
       closePanel();
     }
-    const forceFa = document.createElement('button'); forceFa.type = 'button'; forceFa.className = 'gd-secondary'; forceFa.textContent = t('forceFa');
+    const forceFa = document.createElement('button'); forceFa.type = 'button'; forceFa.className = 'cipher-secondary'; forceFa.textContent = t('forceFa');
     forceFa.addEventListener('click', function () { forceAll(true); });
     foot.appendChild(forceFa);
-    const forceEn = document.createElement('button'); forceEn.type = 'button'; forceEn.className = 'gd-secondary'; forceEn.textContent = t('forceEn');
+    const forceEn = document.createElement('button'); forceEn.type = 'button'; forceEn.className = 'cipher-secondary'; forceEn.textContent = t('forceEn');
     forceEn.addEventListener('click', function () { forceAll(false); });
     foot.appendChild(forceEn);
-    const smartBtn = document.createElement('button'); smartBtn.type = 'button'; smartBtn.className = 'gd-secondary'; smartBtn.textContent = t('smart');
+    const smartBtn = document.createElement('button'); smartBtn.type = 'button'; smartBtn.className = 'cipher-secondary'; smartBtn.textContent = t('smart');
     smartBtn.addEventListener('click', function () { doFix(false, true); });
     foot.appendChild(smartBtn);
     if (isSend) {
-      const fs = document.createElement('button'); fs.type = 'button'; fs.className = 'gd-primary'; fs.textContent = t('fixSend');
+      const fs = document.createElement('button'); fs.type = 'button'; fs.className = 'cipher-primary'; fs.textContent = t('fixSend');
       fs.addEventListener('click', function () { doFix(true); });
       foot.appendChild(fs);
     }
-    const cl = document.createElement('button'); cl.type = 'button'; cl.className = 'gd-secondary'; cl.textContent = t('close');
+    const cl = document.createElement('button'); cl.type = 'button'; cl.className = 'cipher-secondary'; cl.textContent = t('close');
     cl.addEventListener('click', function () { dismissed.set(el, getText(el)); closePanel(); });
     foot.appendChild(cl);
     panel.appendChild(foot);
@@ -245,7 +245,7 @@
     closePanel();
     setTimeout(function () {
       if (!currentEl) return;
-      const fresh = window.GDDecoder.analyze(getText(currentEl), settings);
+      const fresh = window.Cipher.analyze(getText(currentEl), settings);
       currentAnalysis = fresh;
       if (fresh.hasIssues) showFloat(currentEl, fresh); else hideFloat();
     }, 80);
@@ -256,15 +256,15 @@
     if (!settings.enabled) { removeUI(); return; }
     const text = getText(el);
     if (!text || text.trim().length < 2) { hideFloat(); closePanel(); return; }
-    const analysis = window.GDDecoder.analyze(text, settings);
-    if (!analysis.hasIssues && !window.GDDecoder.detectDirection(text, settings, analysis)) { hideFloat(); return; }
+    const analysis = window.Cipher.analyze(text, settings);
+    if (!analysis.hasIssues && !window.Cipher.detectDirection(text, settings, analysis)) { hideFloat(); return; }
     if (fromInput) showFloat(el, analysis);
     else { currentAnalysis = analysis; }
   }
 
   function attach(el) {
-    if (el.dataset.gdAttached) return;
-    el.dataset.gdAttached = '1';
+    if (el.dataset.cipherAttached) return;
+    el.dataset.cipherAttached = '1';
     el.addEventListener('input', function () {
       if (debounce) clearTimeout(debounce);
       debounce = setTimeout(function () { analyseAndShow(el, true); }, 350);
@@ -285,7 +285,7 @@
     const text = getText(el);
     if (!text || text.trim().length < 2) return;
     if (dismissed.get(el) === text) return;
-    const analysis = window.GDDecoder.analyze(text, settings);
+    const analysis = window.Cipher.analyze(text, settings);
     const blocking = analysis.issues.filter(function (it) {
       return (it.type === 'layout-fa' || it.type === 'layout-en') && it.confidence === 'dict';
     });

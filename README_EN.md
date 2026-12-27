@@ -1,4 +1,4 @@
-# Gibberish Decoder (Gibberish Decoder) — Install and Use (English)
+# Cipher — Install and Use (English)
 
 A desktop Chrome extension for multiline chat boxes, on all sites.
 Typed on the wrong keyboard layout? For example you meant Persian but the
@@ -26,7 +26,7 @@ With Shift: `H آ, C ژ, V ؤ, / ؟, T ،, Y ؛, K «, L »`
 
 ## Install (Chrome desktop, Developer mode)
 
-1. Unzip `gibberish-decoder.zip` into an empty folder.
+1. Unzip `Cipher.zip` into an empty folder.
    Important: do not delete or move that folder afterwards, Chrome reads
    the extension from there.
 2. Open Chrome and go to `chrome://extensions`.
@@ -42,7 +42,7 @@ Refresh on the extension in `chrome://extensions`.
 
 1. Open a multiline chat box on any site (ChatGPT, Gemini, Claude,
    DeepSeek, and any other site with a multiline box).
-2. Type the gibberish text. After a short pause, a floating button
+2. Type wrong-layout text. After a short pause, a floating button
    «تبدیل متن (n)» / "Fix text (n)" appears above the box.
 3. Click it. The suggestion panel opens:
    - Each row shows a keyboard-layout conversion or a half-space correction.
@@ -68,7 +68,7 @@ Click the extension icon (popup) or, in `chrome://extensions`, click
 
 - Enabled
 - Floating button next to the chat box
-- Block gibberish on Enter before sending
+- Block wrong-layout text on Enter before sending
 - Convert numbers too (۱۲۳ ↔ 123) — only together with a converted
   segment, not on their own
 - Fix half-space (ZWNJ): می روم → می‌روم, کتاب ها → کتاب‌ها
@@ -76,7 +76,7 @@ Click the extension icon (popup) or, in `chrome://extensions`, click
   included, but password and search fields are still excluded
 - UI language: Persian / English
 
-Test box in the popup/options: paste gibberish there without going to a
+Test box in the popup/options: paste wrong-layout text there without going to a
 site, and click "Auto convert" or "Convert all to Persian/English".
 "Convert all" is a raw whole-text layout map, useful for testing the
 map, not for mixed text.
@@ -122,7 +122,7 @@ Node tests on the conversion logic (not in a browser) passed for:
 - `;jhf ih` → `کتاب‌ها`
 - `sghl 123?` → `سلام ۱۲۳؟`
 - `اثممخ` → `hello`
-- `sghl I am fine` → `سلام I am fine` (only the gibberish part)
+- `sghl I am fine` → `سلام I am fine` (only the wrong-layout part)
 - `hello, how are you?` → unchanged
 - `سلام خوبی؟` → unchanged
 - `می روم` → `می‌روم`
@@ -130,6 +130,6 @@ Node tests on the conversion logic (not in a browser) passed for:
 
 
 Live testing in a browser on chat sites has not been done yet — after
-installing, try one gibberish test message in ChatGPT or Gemini and tell
+installing, try one wrong-layout test message in ChatGPT or Gemini and tell
 me the result, so if a specific site behaves differently I can fix that
 site's case.

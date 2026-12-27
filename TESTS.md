@@ -1,6 +1,6 @@
-# Regression tests — Gibberish Decoder 1.0.8
+# Regression tests — Cipher 1.0.9
 
-The Node test suite (`node tests/test_decoder.js`) covers:
+The Node test suite (`node tests/test_cipher.js`) covers:
 
 - Persian ↔ English keyboard-layout conversion, including mixed-language text.
 - Ambiguous words remaining untouched until the user chooses.

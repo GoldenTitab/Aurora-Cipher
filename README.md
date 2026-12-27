@@ -1,4 +1,4 @@
-# Gibberish Decoder
+# Cipher
 
 
 A Chrome extension that fixes text typed on the wrong keyboard layout in
@@ -15,7 +15,7 @@ translate and does not change meaning; it only fixes the keyboard layout.
 ## What it does
 
 - **Wrong-layout fix, per part, not whole text.** `sghl I am fine` becomes
-  `سلام I am fine` — only the gibberish part is fixed.
+  `سلام I am fine` — only the wrong-layout part is fixed.
 - **Floating button.** After a short pause while typing in a chat box, a
   "Fix text" button appears above the box. Click it to open the
   suggestion panel.
@@ -54,7 +54,7 @@ in this version. Chrome desktop only.
 2. Open Chrome and go to `chrome://extensions`.
 3. Turn on `Developer mode` at the top right.
 4. Click `Load unpacked` and pick the project folder.
-5. The Gibberish Decoder icon (purple ف / A cubes with swap arrows)
+5. The Cipher icon (purple ف / A cubes with swap arrows)
    should appear in the toolbar. If not, click the Extensions puzzle
    icon and pin it.
 
@@ -65,17 +65,17 @@ on the extension in `chrome://extensions`.
 
 1. Open a multiline chat box on any site (ChatGPT, Gemini, Claude,
    DeepSeek, and any other site with a multiline box).
-2. Type the gibberish text. After a short pause, the floating button
+2. Type wrong-layout text. After a short pause, the floating button
    appears above the box.
 3. Click it, review the rows, and apply per row or fix all confident
    items. If you send by clicking the site's own Send button, the panel
    will not open — click the floating "Fix text" button first, then send.
 
 Settings (extension icon, or Details → Extension options) include:
-enabled, floating button, block gibberish on Enter, convert numbers,
+enabled, floating button, block wrong-layout text on Enter, convert numbers,
 fix half-space, only multiline
 chat boxes, and UI language (Persian / English). The popup and options
-pages also have a test box: paste gibberish there and convert it without
+pages also have a test box: paste wrong-layout text there and convert it without
 going to a site.
 
 ## Honest limitations
@@ -95,7 +95,7 @@ going to a site.
   the button may not appear. In that case convert the text in the popup
   test box and paste it.
 - Live testing in a browser on chat sites has not been done yet — after
-  installing, try one gibberish test message in ChatGPT or Gemini and
+  installing, try one wrong-layout test message in ChatGPT or Gemini and
   report the result, so a site-specific case can be fixed.
 
 ## Tests
@@ -103,7 +103,7 @@ going to a site.
 The conversion logic has a Node test suite (no browser needed):
 
 ```sh
-node tests/test_decoder.js
+node tests/test_cipher.js
 ```
 
 It covers layout conversion in both directions, mixed text, ZWNJ pairs,
@@ -116,21 +116,21 @@ See [TESTS.md](TESTS.md) for the full case list.
 ```text
 manifest.json          Manifest V3, storage permission only
 content.js / content.css   Floating button, panel, Enter guard
-src/decoder.js         Layout map, ZWNJ, digit handling, analysis
+src/cipher.js         Layout map, ZWNJ, digit handling, analysis
 src/dictionaries.js    Offline English / Persian word lists
 popup.html / popup.js / popup.css   Toolbar popup + test box
 options.html           Extension options page
 fonts.css / fonts/     Bundled Vazir font (Thin/Light/Regular/Medium/Bold)
 icons/                 Extension icons (16/32/48/128, plus master + logo source)
 _locales/              Extension name/description (en/fa)
-tests/test_decoder.js  Node regression tests
+tests/test_cipher.js  Node regression tests
 README_FA.md           Full Persian install/use guide
 README_EN.md           Full English install/use guide
 ```
 
 ## Version
 
-Current version: **1.0.8** — layout-only correction (spelling analysis
+Current version: **1.0.9** — renamed to Cipher; layout-only correction (spelling analysis
 removed: unknown words stay untouched), expanded ZWNJ patterns
 (می/نمی, ها/های/هایی), Persian/Arabic-Indic digit handling, redesigned
 popup/options UI with accessibility labels, new icons, and the bundled

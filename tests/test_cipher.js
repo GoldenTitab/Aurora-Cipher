@@ -1,5 +1,5 @@
 require('../src/dictionaries.js');
-const D=require('../src/decoder.js');
+const D=require('../src/cipher.js');
 const s={fixNumbers:true,fixZwnj:true};
 const cases=[
 ['sghl','سلام'],['sghl ]di','سلام چیه'],['ld o,hil','می‌خواهم'],[';jhf ih','کتاب‌ها'],['sghl 123?','سلام ۱۲۳؟'],['اثممخ','hello'],['sghl I am fine','سلام I am fine'],['hello, how are you?','hello, how are you?'],['سلام خوبی؟','سلام خوبی؟'],['می روم','می‌روم'],['کتاب ها','کتاب‌ها'],['wrold','wrold'],['helo','helo'],['من می روم','من می‌روم'],['نمی خواهم','نمی‌خواهم'],['کتاب های خوب','کتاب‌های خوب'],['کتاب هایی','کتاب‌هایی'],['امروز هوا خوب است','امروز هوا خوب است'],['لطفا کمک کن','لطفا کمک کن'],['I love Flutter and Dart','I love Flutter and Dart'],['سلامم','سلامم'],['sghl and','سلام and'],['and','and']

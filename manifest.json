@@ -7,7 +7,7 @@
       "48": "icons/icon48.png"
     },
     "default_popup": "popup.html",
-    "default_title": "Gibberish Decoder"
+    "default_title": "Cipher"
   },
   "content_scripts": [
     {
@@ -17,7 +17,7 @@
       ],
       "js": [
         "src/dictionaries.js",
-        "src/decoder.js",
+        "src/cipher.js",
         "content.js"
       ],
       "matches": [
@@ -40,7 +40,7 @@
   "permissions": [
     "storage"
   ],
-  "version": "1.0.8",
+  "version": "1.0.9",
   "web_accessible_resources": [
     {
       "matches": [

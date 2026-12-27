@@ -30,7 +30,7 @@
     return s.replace(/ك/g, 'ک').replace(/ي/g, 'ی').replace(/ى/g, 'ی').replace(/[\u064B-\u0652]/g, '');
   }
   function faLookupKey(s) { return normalizeFa(s).replace(/[\u200C\u200D]/g, ''); }
-  function getDicts() { return root.GD_DICTS || { EN_WORDS: [], FA_WORDS: [] }; }
+  function getDicts() { return root.CIPHER_DICTS || { EN_WORDS: [], FA_WORDS: [] }; }
   let SETS = null;
   function sets() {
     if (SETS) return SETS;
@@ -297,7 +297,7 @@
     while ((m = re.exec(text)) !== null) out.push({ text: m[0], start: m.index, end: m.index + m[0].length });
     return out;
   }
-  root.GDDecoder = {
+  root.Cipher = {
     EN_TO_FA: EN_TO_FA, FA_TO_EN: FA_TO_EN,
     normalizeFa: normalizeFa, faLookupKey: faLookupKey,
     fixZwnj: fixZwnj, convertEnToFa: convertEnToFa, convertFaToEn: convertFaToEn,
@@ -305,4 +305,4 @@
     applyIssues: applyIssues, tokenize: tokenize
   };
 })(typeof window !== 'undefined' ? window : globalThis);
-if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.GDDecoder;
+if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.Cipher;
