@@ -1,5 +1,7 @@
 # Cipher
 
+<img src="icons/icon-master.png" alt="Cipher logo" width="96">
+
 > A Chrome extension that fixes text typed on the wrong keyboard layout — Persian to English and back, right inside multiline chat boxes.
 
 ![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?logo=googlechrome&logoColor=white)
@@ -91,7 +93,7 @@ map. German layouts are not supported in this version. Chrome desktop only.
 2. Open Chrome and go to `chrome://extensions`.
 3. Turn on **Developer mode** at the top right.
 4. Click **Load unpacked** and pick the project folder.
-5. The Cipher icon (purple cubes with swap arrows) should appear in the
+5. The Cipher icon (keyboard keys with RTL/LTR swap arrows) should appear in the
    toolbar. If not, click the Extensions puzzle icon and pin it.
 
 To update: pull the new version into the same folder, then click Refresh on
@@ -119,7 +121,7 @@ src/dictionaries.js        Offline English / Persian word lists
 popup.html / popup.js / popup.css   Toolbar popup + test box
 options.html               Extension options page
 fonts.css / fonts/         Bundled Vazir font (Thin/Light/Regular/Medium/Bold)
-icons/                     Extension icons (16/32/48/128, plus master + logo source)
+icons/                     Extension icons (16/32/48/128, plus master)
 _locales/                  Extension name/description (en/fa)
 tests/test_cipher.js       Node regression tests
 docs/preview.gif           Animated preview shown at the top of this README
