@@ -97,10 +97,14 @@
     var style = document.createElement('style'); style.textContent = CSS; shadow.appendChild(style);
     floatBtn = document.createElement('button');
     floatBtn.type = 'button'; floatBtn.className = 'btn';
-    floatBtn.setAttribute('aria-haspopup', 'dialog');
+    floatBtn.addEventListener('mousedown', function (e) { e.preventDefault(); });
     floatBtn.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
-      if (currentEl) showPanel(currentEl, false);
+      if (!currentEl || !currentEl.isConnected) return;
+      var text = getText(currentEl);
+      if (text && text.length <= MAX_LEN) {
+        applyAndClose(currentEl, window.Cipher.smartConvert(text, settings).text, false);
+      }
     });
     shadow.appendChild(floatBtn);
     (document.body || document.documentElement).appendChild(host);
