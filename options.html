@@ -1,18 +1,33 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cipher settings</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="popup.css"></head>
-<body class="options-page">
-<header class="hero"><img src="icons/icon128.png" alt="Cipher logo" width="54" height="54"><div><p class="eyebrow">ابزار تبدیل چیدمان کیبورد</p><h1>Cipher</h1><p class="sub">تبدیل چیدمان اشتباه فارسی و انگلیسی</p></div></header>
-<section class="settings" aria-labelledby="settingsTitle"><h2 id="settingsTitle">تنظیمات</h2>
-<label class="toggle"><input type="checkbox" id="enabled"><span><b>فعال‌سازی Cipher</b><small>بررسی متن در کادرهای گفت‌وگو</small></span></label>
-<label class="toggle"><input type="checkbox" id="showButton"><span><b>دکمه‌ی شناور اصلاح</b><small>نمایش پیشنهادها کنار کادر نوشتن</small></span></label>
-<label class="toggle"><input type="checkbox" id="warnBeforeSend"><span><b>بررسی پیش از ارسال</b><small>هشدار برای خطاهای قطعی چیدمان هنگام فشردن Enter</small></span></label>
-<div class="setting-grid">
-<label><input type="checkbox" id="fixNumbers"> یکدست‌سازی اعداد (۱۲۳ ↔ 123)</label><label><input type="checkbox" id="fixZwnj"> اصلاح نیم‌فاصله (می روم ← می‌روم)</label><label class="wide"><input type="checkbox" id="strictChatOnly"> فقط کادرهای چت شناخته‌شده</label>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cipher — Settings</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="ui.css"></head>
+<body class="options">
+<header class="hero"><img src="icons/icon128.png" alt="" width="54" height="54"><div>
+<p class="eyebrow" data-i18n="eyebrow"></p><h1>Cipher</h1><p class="sub" data-i18n="subtitle"></p></div></header>
+<section class="card" aria-labelledby="testTitle">
+<h2 id="testTitle" data-i18n="quickTest"></h2><p class="hint" data-i18n="quickHint"></p>
+<label class="sr-only" for="testInput" data-i18n="input"></label>
+<textarea id="testInput" rows="3" data-i18n-ph="inputPh" dir="auto"></textarea>
+<div class="row" role="group">
+<button class="btn primary" data-mode="smart" data-i18n="smart"></button>
+<button class="btn" data-mode="fa" data-i18n="toFa"></button>
+<button class="btn" data-mode="en" data-i18n="toEn"></button>
+<button class="btn icon-btn ghost" id="swapBtn" data-i18n-aria="swap" title="⇅">⇅</button>
+<button class="btn icon-btn ghost" id="clearBtn" data-i18n-aria="clear" title="×">×</button>
 </div>
-<label class="language">زبان رابط کاربری<select id="uiLang"><option value="fa">فارسی</option><option value="en">English</option></select></label>
+<label class="sr-only" for="testOutput" data-i18n="output"></label>
+<textarea id="testOutput" rows="3" readonly data-i18n-ph="outputPh" dir="auto"></textarea>
+<div class="row"><button class="btn" id="copyOut" data-i18n="copy"></button><span class="status" id="status" role="status" aria-live="polite"></span></div>
 </section>
-<section class="tester" aria-labelledby="testTitle"><h2 id="testTitle">آزمایش سریع</h2><p class="hint">مثلاً <code>sghl ]di</code> یا <code>اثممخ</code> را وارد کن.</p><label class="sr-only" for="testInput">متن ورودی برای آزمایش</label><textarea id="testInput" rows="3" placeholder="متن را اینجا وارد کن…"></textarea><div class="btns"><button id="testAuto" class="primary">اصلاح هوشمند</button><button id="testFa">به فارسی</button><button id="testEn">به انگلیسی</button></div><label class="sr-only" for="testOutput">خروجی اصلاح‌شده</label><textarea id="testOutput" rows="3" readonly aria-label="خروجی اصلاح‌شده" placeholder="نتیجه اینجا نمایش داده می‌شود"></textarea><div class="output-actions"><button id="copyOut">کپی نتیجه</button><span id="copyStatus" role="status" aria-live="polite"></span></div><div id="testIssues" role="status" aria-live="polite"></div></section>
-<footer><span class="privacy-dot"></span> پردازش کاملاً محلی، بدون ارسال متن به سرور <span class="version">نسخه 1.0.9</span></footer>
-<script src="src/dictionaries.js"></script><script src="src/cipher.js"></script><script src="popup.js"></script>
+<section class="card" aria-labelledby="settingsTitle"><h2 id="settingsTitle" data-i18n="settings"></h2>
+<label class="toggle"><span class="txt"><b data-i18n="enabled"></b><small data-i18n="enabledSub"></small></span><span class="switch"><input type="checkbox" id="enabled"><i></i></span></label><label class="toggle"><span class="txt"><b data-i18n="autoConvert"></b><small data-i18n="autoConvertSub"></small></span><span class="switch"><input type="checkbox" id="autoConvert"><i></i></span></label><label class="toggle"><span class="txt"><b data-i18n="showButton"></b><small data-i18n="showButtonSub"></small></span><span class="switch"><input type="checkbox" id="showButton"><i></i></span></label><label class="toggle"><span class="txt"><b data-i18n="warnBeforeSend"></b><small data-i18n="warnBeforeSendSub"></small></span><span class="switch"><input type="checkbox" id="warnBeforeSend"><i></i></span></label><label class="toggle"><span class="txt"><b data-i18n="fixNumbers"></b><small data-i18n="fixNumbersSub"></small></span><span class="switch"><input type="checkbox" id="fixNumbers"><i></i></span></label><label class="toggle"><span class="txt"><b data-i18n="fixZwnj"></b><small data-i18n="fixZwnjSub"></small></span><span class="switch"><input type="checkbox" id="fixZwnj"><i></i></span></label>
+<div class="field"><span><b data-i18n="scope"></b></span><select id="scope"><option value="all" data-i18n="scopeAll"></option><option value="chat" data-i18n="scopeChat"></option></select></div>
+<div class="field"><span><b data-i18n="language"></b></span><select id="uiLang"><option value="fa">فارسی</option><option value="en">English</option></select></div>
+<div class="field"><span><b data-i18n="theme"></b></span><select id="theme"><option value="dark" data-i18n="themeDark"></option><option value="light" data-i18n="themeLight"></option><option value="system" data-i18n="themeSystem"></option></select></div>
+<div class="field"><span><b data-i18n="shortcut"></b><small data-i18n="shortcutSub"></small></span><span><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd></span></div>
+</section>
+<section class="card"><h2 data-i18n="privacy"></h2><p class="hint" data-i18n="privacyText"></p></section>
+<footer><span class="dot"></span><span data-i18n="localOnly"></span><span class="ver" id="version"></span></footer>
+<script src="src/dictionaries.js"></script><script src="src/cipher.js"></script><script src="src/settings.js"></script><script src="src/i18n.js"></script><script src="src/page.js"></script>
 </body></html>

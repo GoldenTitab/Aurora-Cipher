@@ -2,12 +2,12 @@
 
 <img src="icons/icon-master.png" alt="Cipher logo" width="96">
 
-> A Chrome extension that fixes text typed on the wrong keyboard layout — Persian to English and back, right inside multiline chat boxes.
+> A Chrome extension that fixes text typed on the wrong keyboard layout — Persian to English and back, right inside text fields and chat boxes.
 
 ![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?logo=googlechrome&logoColor=white)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-34A853)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=black)
-![Version](https://img.shields.io/badge/version-1.0.9-blue)
+![Version](https://img.shields.io/badge/version-2.0.0-blue)
 
 ![Cipher animated intro](docs/preview.gif)
 
@@ -19,8 +19,8 @@ set to Persian and got Persian-script gibberish instead of `hello`? Cipher
 maps the text back by physical key to the language you meant. It does not
 translate and does not change meaning; it only fixes the keyboard layout.
 
-Cipher works in multiline chat boxes on all sites (ChatGPT, Gemini, Claude,
-DeepSeek, and any other site with a multiline box), runs fully offline, and
+Cipher works in text fields and chat boxes on all sites (ChatGPT, Gemini,
+Claude, DeepSeek, and any other site), runs fully offline, and
 never sends your text anywhere. Supported layouts are Windows Persian
 (Iran) `00000429` and English (US) `00000409`, based on the Windows KBDFA
 map. German layouts are not supported in this version. Chrome desktop only.
@@ -30,16 +30,19 @@ map. German layouts are not supported in this version. Chrome desktop only.
 - **Wrong-layout fix, per part, not whole text.** In a mixed sentence such
   as `sghl I am fine`, only the wrong-layout part is converted to Persian;
   the correct English part is left exactly as typed.
-- **Floating button.** After a short pause while typing in a chat box, a
-  "Fix text" button appears above the box. Click it to open the suggestion
-  panel.
+- **Auto-convert while typing.** When the wrong layout is detected
+  confidently, the text is fixed in place after a short pause (toggleable).
+  Ambiguous words are never changed silently.
+- **Shortcut.** `Alt+Shift+K` converts the focused field instantly.
+- **Floating button.** When a suggestion needs your choice, a "Fix text"
+  button appears above the box. Click it to open the suggestion panel.
 - **Per-row fixes.** Each row shows the original text, the corrected text,
   and a type label (wrong layout, half-space). "Apply" fixes only that row.
-- **Fix all / Smart fix / forced conversion.** "Fix all" converts the whole
-  text with the direction detected automatically; "Smart fix" applies only
-  confident keyboard-layout, half-space (ZWNJ), and contextual number
-  fixes; "Whole text to Persian" and "Whole text to English" force a raw
-  whole-text layout map.
+- **One smart algorithm everywhere.** Quick test, popup, options, the
+  floating panel, auto-convert and the shortcut all run the exact same
+  `smartConvert` engine: whole-text direction when confident, otherwise
+  only confident per-segment fixes. "Whole text to Persian/English" force
+  a raw whole-text layout map.
 - **Choice when both sides make sense.** If a word is valid in both
   languages, the panel shows every option and picks none automatically.
 - **Enter guard.** With "warn before send" on, pressing Enter (without
@@ -58,15 +61,17 @@ map. German layouts are not supported in this version. Chrome desktop only.
 - **No spelling correction.** Unknown words are left untouched. Version
   1.0.8 deliberately removed spelling suggestions, so a typo like `wrold`
   or `helo` is never "corrected" into a wrong word.
-- **Fully local.** No fetch, no analytics, no remote service. Settings are
-  stored only with `chrome.storage.local` on this device, not Google sync.
-  The extension attaches only to multiline chat boxes; password, search,
-  and single-line inputs are ignored.
-- **Vazir font.** The popup, options page, floating button, and panel all
-  use the bundled Vazir font (Regular for body, Bold for headings), with no
-  CDN download.
-- **Test box.** The popup and options pages include a test box: paste
-  wrong-layout text there and convert it without going to a site.
+- **Fully local and hardened.** No fetch, no analytics, no remote service,
+  no remote code, strict extension-page CSP, and the in-page UI lives in a
+  closed Shadow DOM built with `textContent` only. Settings are validated
+  against an allowlist and stored only with `chrome.storage.local` on this
+  device, not Google sync. Password, email, phone, URL, number and other
+  sensitive fields are never checked.
+- **Aurora Glass UI.** Popup and options share the logo's design system:
+  deep navy, violet→blue→teal aurora gradient, glass cards, bundled Vazir
+  font, dark and light themes (plus automatic), Persian and English UI.
+- **Live quick test.** The popup and options pages convert as you type,
+  with smart / to-Persian / to-English modes, copy, clear and swap.
 
 ## Tech Stack
 
@@ -99,10 +104,11 @@ map. German layouts are not supported in this version. Chrome desktop only.
 To update: pull the new version into the same folder, then click Refresh on
 the extension in `chrome://extensions`.
 
-Current version: **1.0.9** — renamed to Cipher; layout-only correction
-(spelling analysis removed: unknown words stay untouched), expanded ZWNJ
-patterns, Persian/Arabic-Indic digit handling, redesigned popup/options UI
-with accessibility labels, new icons, and the bundled Vazir font.
+Current version: **2.0.0** — full redesign: Aurora Glass dark/light UI,
+popup + options, Persian/English interface, auto-convert while typing,
+`Alt+Shift+K` shortcut, one shared smart algorithm everywhere, and
+security hardening (closed Shadow DOM, strict CSP, settings allowlist,
+sensitive fields excluded, no web-accessible resources).
 
 ### Run
 
@@ -114,12 +120,15 @@ open the toolbar popup and use its test box.
 ## Project Structure
 
 ```text
-manifest.json              Manifest V3, storage permission only
-content.js / content.css   Floating button, suggestion panel, Enter guard
-src/cipher.js              Layout map, ZWNJ, digit handling, analysis
+manifest.json              Manifest V3, storage permission only, strict CSP
+content.js                 Auto-convert, shortcut, Shadow-DOM panel, Enter guard
+src/cipher.js              Layout map, ZWNJ, digits, smartConvert engine
 src/dictionaries.js        Offline English / Persian word lists
-popup.html / popup.js / popup.css   Toolbar popup + test box
-options.html               Extension options page
+src/settings.js            Settings defaults + allowlist validation
+src/i18n.js                Persian / English interface strings
+src/page.js                Shared popup/options logic
+popup.html / options.html  Toolbar popup / full settings page
+ui.css                     Aurora Glass design system (dark + light)
 fonts.css / fonts/         Bundled Vazir font (Thin/Light/Regular/Medium/Bold)
 icons/                     Extension icons (16/32/48/128, plus master)
 _locales/                  Extension name/description (en/fa)
@@ -131,11 +140,11 @@ CHANGES.md                 Change notes
 
 ## Usage
 
-1. Open a multiline chat box on any site.
-2. Type wrong-layout text. After a short pause, the floating "Fix text"
-   button appears above the box.
-3. Click it, review the rows, and apply per row, use "Fix all", or use
-   "Smart fix" for confident fixes only.
+1. Type in any text field or chat box on any site.
+2. Confident wrong-layout text is auto-converted after a short pause;
+   `Alt+Shift+K` converts instantly. If a word is ambiguous, the floating
+   "Fix text" button appears instead.
+3. Click it, review the rows, and apply per row or smart-fix everything.
 4. Sending: with the Enter guard on, pressing Enter while confident
    wrong-layout text is present opens the panel instead of sending; click
    "Fix and send" to fix first, then send. Note that every site's Send
@@ -149,14 +158,16 @@ Click the extension icon (popup), or in `chrome://extensions` click
 **Details** then **Extension options**. All of these can be toggled:
 
 - Enabled
-- Floating button next to the chat box
+- Auto-convert while typing
+- Floating suggestion button
 - Block wrong-layout text on Enter before sending
 - Convert numbers too (Persian digits and Latin digits) — only together
   with a converted segment, not on their own
 - Fix half-space (ZWNJ) for standard Persian prefix/suffix patterns
-- Only multiline chat boxes — if off, all multiline editable boxes are
-  included, but password and search fields are still excluded
+- Scope: all text fields, or chat/multiline boxes only (password, email,
+  phone, URL, number and other sensitive fields are always excluded)
 - UI language: Persian / English
+- Theme: dark Aurora Glass / light Aurora Glass / automatic
 
 ### Keyboard layout map
 

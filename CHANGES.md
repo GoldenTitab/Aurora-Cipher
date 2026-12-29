@@ -1,4 +1,17 @@
-# تغییرات (رفع باگ دکمه شناور)
+# Changes
+
+## 2.0.0 — full redesign
+- Aurora Glass design system (logo palette): dark + light + automatic themes.
+- Popup (live quick test + essentials) and a full options page.
+- Persian/English interface with RTL/LTR switching.
+- One smart algorithm (`smartConvert`) everywhere: quick test, popup,
+  options, floating panel, auto-convert and shortcut.
+- Auto-convert while typing (confident results only) and `Alt+Shift+K`.
+- Scope setting: all text fields or chat/multiline only.
+- Security: closed Shadow DOM UI, `textContent` only, strict CSP, settings
+  allowlist validation, sensitive fields excluded, web-accessible resources
+  removed, text-length cap, no network, storage permission only.
+
 
 **علت:** «آزمایش سریع» کل متن را اجباری با نقشه کیبورد تبدیل می‌کند، ولی دکمه شناور از `analyze()` استفاده می‌کرد که هر کلمه را جداگانه با دیکشنری کوچک (~۵۶۰ کلمه فارسی) قضاوت می‌کرد؛ کلمات ناشناخته جا می‌افتادند.
 

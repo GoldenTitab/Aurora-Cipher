@@ -278,14 +278,22 @@
     });
     return (gib >= 1 && gib * 2 >= latin.length && valid * 2 < latin.length) ? 'fa' : null;
   }
-  function convertAuto(text, settings) {
+  // THE one smart algorithm for the whole extension: quick test, popup,
+  // options, floating panel, auto-convert and the shortcut all call this.
+  // Whole-text direction wins when confident; otherwise only confident
+  // per-segment fixes from analyze() are applied. Ambiguous/likely items
+  // are reported in `issues` but never applied silently.
+  function smartConvert(text, settings) {
     settings = Object.assign({ fixNumbers: true, fixZwnj: true }, settings || {});
+    text = typeof text === 'string' ? text : '';
     const analysis = analyze(text, settings);
     const dir = detectDirection(text, settings, analysis);
-    if (dir === 'fa') return { direction: 'fa', text: convertEnToFa(text, settings) };
-    if (dir === 'en') return { direction: 'en', text: convertFaToEn(text, settings) };
-    return { direction: null, text: analysis.correctedText };
+    let out = analysis.correctedText;
+    if (dir === 'fa') out = convertEnToFa(text, settings);
+    else if (dir === 'en') out = convertFaToEn(text, settings);
+    return { direction: dir, text: out, changed: out !== text, issues: analysis.issues, analysis: analysis };
   }
+  function convertAuto(text, settings) { return smartConvert(text, settings); }
   function applyIssues(text, issues) {
     let out = text;
     const sorted = issues.slice().sort(function (a, b) { return b.start - a.start; });
@@ -301,7 +309,7 @@
     EN_TO_FA: EN_TO_FA, FA_TO_EN: FA_TO_EN,
     normalizeFa: normalizeFa, faLookupKey: faLookupKey,
     fixZwnj: fixZwnj, convertEnToFa: convertEnToFa, convertFaToEn: convertFaToEn,
-    analyze: analyze, detectDirection: detectDirection, convertAuto: convertAuto,
+    analyze: analyze, detectDirection: detectDirection, smartConvert: smartConvert, convertAuto: convertAuto,
     applyIssues: applyIssues, tokenize: tokenize
   };
 })(typeof window !== 'undefined' ? window : globalThis);

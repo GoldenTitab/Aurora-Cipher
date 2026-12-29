@@ -47,4 +47,22 @@ const nb=D.analyze('this and that',s); if(nb.issues.length){console.log('FAIL "a
   const en=D.convertAuto('اثممخ صخقمی',s);
   if(en.direction!=='en'||en.text!=='hello world'){console.log('FAIL convertAuto en',JSON.stringify(en));failed++;} else console.log('PASS convertAuto en');
 }
-if(failed) process.exit(1);
+/* v2.0.0: one smart algorithm everywhere + settings/i18n hardening */
+{
+  const S = require('../src/settings.js');
+  const I = require('../src/i18n.js');
+  const samples = ['sghl ]di', 'اثممخ صخقمی', 'hello, how are you?', 'سلام خوبی؟', 'من می روم', 'sghl I am fine'];
+  for (const x of samples) {
+    const a = D.smartConvert(x, s), b = D.convertAuto(x, s);
+    if (a.text !== b.text || a.changed !== (a.text !== x)) { console.log('FAIL smartConvert parity', JSON.stringify(x)); failed++; }
+    else console.log('PASS smartConvert parity', x);
+  }
+  const dirty = S.sanitize({ enabled: 'yes', uiLang: 'xx', theme: 'neon', scope: 'everywhere', evil: 1, autoConvert: false, strictChatOnly: true });
+  if (dirty.enabled !== true || dirty.uiLang !== 'fa' || dirty.theme !== 'dark' || dirty.scope !== 'chat' || dirty.autoConvert !== false || 'evil' in dirty) {
+    console.log('FAIL settings sanitize', JSON.stringify(dirty)); failed++;
+  } else console.log('PASS settings sanitize');
+  const faKeys = Object.keys(I.STR.fa).sort().join(','), enKeys = Object.keys(I.STR.en).sort().join(',');
+  if (faKeys !== enKeys) { console.log('FAIL i18n key parity'); failed++; } else console.log('PASS i18n key parity');
+}
+if (failed) process.exit(1);
+console.log('ALL PASS');
